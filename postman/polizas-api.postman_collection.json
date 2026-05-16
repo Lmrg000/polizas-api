@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "polizas-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "apiKey", "value": "123456" },
+    { "key": "polizaColectivaId", "value": "b2222222-2222-2222-2222-222222222222" }
+  ],
+  "item": [
+    {
+      "name": "Listar pólizas",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "{{apiKey}}" }],
+        "url": "{{baseUrl}}/api/v1/polizas?tipo=COLECTIVA&estado=ACTIVA"
+      }
+    },
+    {
+      "name": "Riesgos de póliza",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "x-api-key", "value": "{{apiKey}}" }],
+        "url": "{{baseUrl}}/api/v1/polizas/{{polizaColectivaId}}/riesgos"
+      }
+    },
+    {
+      "name": "Renovar póliza",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"ipc\": 5\n}" },
+        "url": "{{baseUrl}}/api/v1/polizas/{{polizaColectivaId}}/renovar"
+      }
+    },
+    {
+      "name": "Cancelar póliza",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{apiKey}}" }],
+        "url": "{{baseUrl}}/api/v1/polizas/{{polizaColectivaId}}/cancelar"
+      }
+    },
+    {
+      "name": "CORE Mock evento",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-api-key", "value": "{{apiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"evento\": \"ACTUALIZACION\",\n  \"polizaId\": \"{{polizaColectivaId}}\"\n}"
+        },
+        "url": "{{baseUrl}}/core-mock/evento"
+      }
+    }
+  ]
+}
