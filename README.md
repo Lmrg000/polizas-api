@@ -1,8 +1,33 @@
 # polizas-api
 
+![CI](https://github.com/Lmrg000/polizas-api/actions/workflows/ci.yml/badge.svg)
+
 API de Gestión de Pólizas (Spring Boot) — Prueba técnica Módulo 2.
 
-## Requisitos
+## Ejecutar en GitHub (navegador)
+
+### Opción A — Codespaces (recomendado)
+
+1. Abre https://github.com/Lmrg000/polizas-api
+2. **Code** → **Codespaces** → **Create codespace on main**
+3. Espera a que cargue el entorno (Java 17 + Maven ya configurados)
+4. En la terminal integrada:
+
+```bash
+mvn spring-boot:run
+```
+
+5. Ve a la pestaña **Ports** (puerto **8080**) y abre la URL pública que GitHub genera.
+
+### Opción B — Editor web (tecla `.`)
+
+1. En el repo, pulsa **`.`** (abre github.dev)
+2. Si aparece el aviso de **Reopen in Container**, acéptalo para usar el devcontainer
+3. Terminal → `mvn spring-boot:run`
+
+> En github.dev sin contenedor, Java puede no estar instalado. Codespaces o **Reopen in Container** son más fiables.
+
+## Requisitos (local)
 
 - Java 17+
 - Maven 3.9+
